@@ -393,7 +393,7 @@
   gsap.registerPlugin(ScrollTrigger);
 
   if (typeof window.Lenis !== 'undefined') {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis = new Lenis({ duration: 0.9, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true, wheelMultiplier: 1.15, touchMultiplier: 1.3 });
     lenis.on('scroll', function (e) { ScrollTrigger.update(); updatePct(e.scroll); });
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -429,7 +429,7 @@
     if ((path === location.pathname || (path === '/' && location.pathname === '/index.html')) && href.indexOf('#') > -1) return;
     e.preventDefault();
     setMenu(false);
-    gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'expo.inOut', onComplete: function () { location.href = href; } });
+    gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: 'expo.inOut', onComplete: function () { location.href = href; } });
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted) gsap.set(curtain, { yPercent: -100 }); });
 
