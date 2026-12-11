@@ -118,7 +118,7 @@
         return '<button type="button" role="tab" class="plan-tab" aria-controls="' + uid + '" aria-selected="' + (k === start) + '" data-k="' + k + '">' +
           '<span class="plan-tab__name">' + esc(p.name) + (p.feat ? '<span class="plan-tab__flag">Most chosen</span>' : '') + '</span>' +
           '<span class="plan-tab__tag">' + esc(p.tag) + '</span>' +
-          '<span class="plan-tab__price">AED ' + fmt(p.price) + ' ' + esc(s.unit) + '</span></button>';
+          '<span class="plan-tab__price">AED ' + fmt(p.price) + '<span class="plan-tab__unit"> ' + esc(s.unit) + '</span></span></button>';
       }).join('');
       panel.innerHTML = planPanel(s, g, g.plans[start]);
       $$('.plan-tab', list).forEach(function (b) {
@@ -170,8 +170,8 @@
     arcTrack.innerHTML = SVC.map(function (s, i) {
       var L = LK[s.id] || {};
       return '<li class="card">' +
-        '<img class="card__img" src="' + img(L.card) + '" alt="">' +
-        '<div class="card__inset" aria-hidden="true"><img src="' + img(L.inset) + '" alt=""></div>' +
+        '<div class="card__media"><img class="card__img" src="' + img(L.card) + '" alt="">' +
+        '<div class="card__inset" aria-hidden="true"><img src="' + img(L.inset) + '" alt=""></div></div>' +
         '<span class="card__no">' + pad(i + 1) + ' / ' + pad(SVC.length) + '</span>' +
         '<div class="card__body"><h3>' + esc(navName(s)) + '</h3><p>' + esc(s.short) + '</p>' +
         '<ul class="card__make">' + (L.make || []).slice(0, 4).map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +

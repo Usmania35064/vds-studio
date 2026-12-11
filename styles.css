@@ -131,15 +131,16 @@ main{position:relative;z-index:2;background:var(--bg);margin-bottom:var(--fh);bo
 .services__head .lead{text-align:center}
 .arc{position:relative;flex:1;--cw:360px}
 .arc__track{position:absolute;left:50%;top:40px;width:0;height:0}
-.card{position:absolute;left:calc(var(--cw) / -2);top:0;width:var(--cw);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--ink);color:#fff;will-change:transform;box-shadow:0 30px 60px -32px rgba(0,0,0,.6)}
+.card{position:absolute;left:calc(var(--cw) / -2);top:0;width:var(--cw);aspect-ratio:4/5;display:flex;flex-direction:column;padding:8px;border-radius:22px;overflow:hidden;background:var(--ink);color:#fff;will-change:transform;box-shadow:0 30px 60px -32px rgba(0,0,0,.6)}
 .card a{position:absolute;inset:0;z-index:4;border-radius:inherit}
-.card__img{position:absolute;left:8px;right:8px;top:8px;width:calc(100% - 16px);height:52%;object-fit:cover;border-radius:15px}
+.card__media{position:relative;flex:1 1 auto;min-height:0}
+.card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:15px}
 
-.card__inset{position:absolute;z-index:2;top:calc(52% - 112px);right:18px;width:26%;border:4px solid var(--ink);aspect-ratio:4/5;border-radius:12px;overflow:hidden;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);transform:rotate(4deg);transition:transform .8s var(--ease)}
+.card__inset{position:absolute;z-index:2;bottom:12px;right:12px;width:24%;border:4px solid var(--ink);aspect-ratio:4/5;border-radius:12px;overflow:hidden;box-shadow:0 16px 30px -12px rgba(0,0,0,.6);transform:rotate(4deg);transition:transform .8s var(--ease)}
 .card__inset img{width:100%;height:100%;object-fit:cover}
 .card.is-front .card__inset{transform:rotate(-3deg) translateY(4px)}
 .card__no{position:absolute;z-index:2;top:18px;left:18px;font-size:12px;font-weight:500;color:var(--ink);background:#fff;padding:5px 10px;border-radius:999px}
-.card__body{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(18px,1.8vw,24px)}
+.card__body{position:relative;flex:none;z-index:3;padding:clamp(14px,1.4vw,18px) clamp(10px,1vw,16px) clamp(10px,1vw,14px)}
 .card h3{font-size:clamp(22px,2vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .card p{margin-top:8px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.82);max-width:26em}
 .card__make{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:13px;color:rgba(255,255,255,.7)}
@@ -180,12 +181,12 @@ main{position:relative;z-index:2;background:var(--bg);margin-bottom:var(--fh);bo
 .plan-tab{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:20px 22px;border-radius:18px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .35s,color .35s,box-shadow .35s;position:relative}
 .plan-tab:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .plan-tab__name{font-size:13px;font-weight:500;color:var(--mute);display:flex;gap:10px;align-items:center}
-.plan-tab__flag{color:var(--red)}
+.plan-tab__flag{color:var(--red);white-space:nowrap;font-size:12px}
 .plan-tab__tag{font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .plan-tab__price{font-size:15px;color:var(--ink-2)}
 .plan-tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
 .plan-tab[aria-selected="true"] .plan-tab__name,.plan-tab[aria-selected="true"] .plan-tab__price{color:rgba(255,255,255,.72)}
-.plan-tab[aria-selected="true"] .plan-tab__flag{color:#fff;background:var(--red);padding:1px 8px;border-radius:999px}
+.plan-tab[aria-selected="true"] .plan-tab__flag{color:#fff;background:var(--red);padding:2px 8px;border-radius:999px}
 .plan-panel{border-radius:22px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:22px;min-height:100%}
 .plan-panel__top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .plan-panel__tag{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
@@ -506,8 +507,7 @@ details p{padding:0 2px 26px;color:var(--ink-2);max-width:40em}
   .arc__index{padding-bottom:96px;gap:2px}
   .arc__index button{padding:6px 10px;font-size:12px}
   .card{aspect-ratio:4/5.4}
-  .card__img{height:50%}
-  .card__inset{width:24%;top:calc(50% - 84px)}
+  .card__inset{width:24%;bottom:10px;right:10px}
   .card__make,.card__more{display:none}
   .card p{font-size:13.5px}
   .card__price{white-space:nowrap;font-size:12.5px}
@@ -517,9 +517,21 @@ details p{padding:0 2px 26px;color:var(--ink-2);max-width:40em}
   .statement__wrap{padding:0}
   .sticker{position:relative;display:inline-block;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:22px 6px 0 0;font-size:14px;padding:10px 16px}
 
-  .seg{border-radius:16px}
-  .plan-tab{flex:1 0 180px;padding:16px 18px}
-  .plan-tab__tag{font-size:16px}
+  .seg{flex-wrap:wrap;width:100%;border-radius:20px;overflow:visible}
+  .seg button{padding:9px 14px;font-size:13.5px}
+  .seg--sub{flex-wrap:nowrap}
+  .seg--sub button{flex:1 1 0;padding:9px 6px;white-space:nowrap}
+  .plans{margin-top:14px;gap:12px}
+  .plans__list{flex-direction:column;overflow:visible;gap:6px}
+  .plan-tab{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px;border-radius:16px}
+  .plan-tab__name{grid-column:1/-1;font-size:12px}
+  .plan-tab__tag{font-size:15.5px;line-height:1.25}
+  .plan-tab__price{font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;text-align:right}
+  .plan-tab[aria-selected="true"] .plan-tab__price{color:#fff}
+  .plan-tab__unit{display:none}
+  .plan-panel{border-radius:18px;gap:18px}
+  .plan-panel__top{padding-bottom:18px}
+  .price__amt{font-size:42px}
   .plan-panel{padding:22px 18px}
   .feats{columns:1}
   .plan-panel__btns .btn{flex:1 1 100%}
@@ -555,7 +567,7 @@ details p{padding:0 2px 26px;color:var(--ink-2);max-width:40em}
   .srow:nth-child(even) .srow__media{order:0}
   .psec__head{grid-template-columns:auto 1fr}
   .psec__head .btn{grid-column:1/-1;justify-self:start}
-  .pricing__tabs{justify-content:flex-start;top:10px}
+  .pricing__tabs{justify-content:flex-start;position:relative;top:auto}
   .collage{height:420px}
   .contact__aside{position:static}
   .fgrid{grid-template-columns:1fr}
