@@ -93,9 +93,9 @@ var LOOK = {
 
 /* Team. photo: a name in /img (".jpg" added) or a full file name. Hashir's photo is a placeholder graphic until a real one arrives. */
 var TEAM = [
-  { name:"Arsal Hussain", role:"Founder & CEO", photo:"arsal", note:"Digital marketing expert" },
+  { name:"Arsal Hussain", role:"Founder & CEO", photo:"arsal-hussain", note:"Digital marketing expert" },
   { name:"Ayesha Irfan", role:"Senior Manager", photo:"ayesha", note:"Google Ads and SEO expert" },
-  { name:"Usman Ashiq", role:"Senior Website Developer", photo:"usman", note:"" },
+  { name:"Usman Ashiq", role:"Senior Website Developer", photo:"usman-ashiq", note:"" },
   { name:"Anas", role:"Senior Website Developer", photo:"anas", note:"" },
   { name:"Hashir", role:"Expert Video Editor", photo:"hashir.svg", note:"", placeholder:true }
 ];
