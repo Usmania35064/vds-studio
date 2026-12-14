@@ -198,8 +198,10 @@
   /* team */
   $$('[data-team]').forEach(function (host) {
     host.innerHTML = (window.TEAM || []).map(function (m) {
-      return '<li class="person reveal"><div class="person__photo"><img src="' + img(m.photo) + '" alt="Portrait of our ' + esc(m.role) + '" loading="lazy" data-parallax="0.07"><span class="person__role">' + esc(m.role) + '</span></div>' +
-        '<h3>' + esc(m.name) + '</h3><p>' + esc(m.note) + '</p></li>';
+      var src = m.photo.indexOf('.') > -1 ? '/img/' + m.photo : img(m.photo);
+      var alt = m.placeholder ? '' : 'Portrait of ' + esc(m.name);
+      return '<li class="person reveal"><div class="person__photo"><img src="' + src + '" alt="' + alt + '" loading="lazy" data-parallax="0.07"><span class="person__role">' + esc(m.role) + '</span></div>' +
+        '<h3>' + esc(m.name) + '</h3>' + (m.note ? '<p>' + esc(m.note) + '</p>' : '') + '</li>';
     }).join('');
   });
 

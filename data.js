@@ -91,12 +91,13 @@ var LOOK = {
   ai:     { card:"ai-headset", inset:"robot", hero:"ai-headset", gallery:["robot","code","laptops"], make:["Voice agents","Chatbots","WhatsApp","Bookings","CRM"] }
 };
 
-/* Team: same placeholders as the main VDS site. Replace name and photo when the real details arrive. */
+/* Team. photo: a name in /img (".jpg" added) or a full file name. Hashir's photo is a placeholder graphic until a real one arrives. */
 var TEAM = [
-  { name:"Name Surname", role:"Founder and CEO", photo:"member1", note:"Strategy, client partnerships" },
-  { name:"Name Surname", role:"Marketing Lead", photo:"member2", note:"Social media, Google and Meta ads" },
-  { name:"Name Surname", role:"Web Developer", photo:"member3", note:"Websites, Shopify, AI agents" },
-  { name:"Name Surname", role:"Creative Lead", photo:"member4", note:"Design, video and content" }
+  { name:"Arsal Hussain", role:"Founder & CEO", photo:"arsal", note:"Digital marketing expert" },
+  { name:"Ayesha Irfan", role:"Senior Manager", photo:"ayesha", note:"Google Ads and SEO expert" },
+  { name:"Usman Ashiq", role:"Senior Website Developer", photo:"usman", note:"" },
+  { name:"Anas", role:"Senior Website Developer", photo:"anas", note:"" },
+  { name:"Hashir", role:"Expert Video Editor", photo:"hashir.svg", note:"", placeholder:true }
 ];
 
 var REVIEWS = [
