@@ -34,7 +34,7 @@
   function navName(s) { return s.id === 'video' ? 'Video Editing' : s.nav; }
 
   /* ---------- header: mark current page ---------- */
-  var navKey = PAGE === 'service' ? 'services' : PAGE;
+  var navKey = PAGE === 'service' ? 'services' : PAGE === 'case' ? 'work' : PAGE;
   $$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === navKey) a.classList.add('is-here'); });
 
   /* ---------- footer reveal sizing ---------- */
@@ -353,6 +353,146 @@
       $('#q-done-h').setAttribute('tabindex', '-1'); $('#q-done-h').focus();
       refresh();
     });
+  }
+
+  /* ================= PORTFOLIO ================= */
+  var WK = window.WORK || [];
+  var IND = window.INDUSTRIES || {};
+  var TYPES = window.WORK_TYPES || [];
+  var typeName = {}; TYPES.forEach(function (t) { typeName[t.id] = t.name; });
+  var singular = { website: 'Website', store: 'Online store', social: 'Social media', design: 'Design concept' };
+  function host(u) { return String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
+  function shot(slug, kind) { return '/img/work/sites/' + slug + '-' + kind + '.jpg'; }
+  function hideBroken(el) { $$('img[data-shot]', el).forEach(function (im) { im.addEventListener('error', function () { var f = im.closest('[data-shot-wrap]'); if (f) f.classList.add('is-noshot'); }); }); }
+
+  function workMedia(w) {
+    if (w.types.indexOf('design') > -1) {
+      return '<div class="wcard__media wcard__media--design' + (w.square ? ' is-square' : '') + '"><img src="' + w.img + '" alt="' + esc(w.client) + ' design" loading="lazy"></div>';
+    }
+    if (w.url) {
+      return '<div class="wcard__media wcard__media--browser" data-shot-wrap><span class="wcard__bar" aria-hidden="true"><i></i><i></i><i></i><em>' + esc(host(w.url)) + '</em></span>' +
+        '<img src="' + shot(w.slug, 'desktop') + '" alt="' + esc(w.client) + ' website" loading="lazy" data-shot><span class="wcard__noshot">' + esc(host(w.url)) + '</span></div>';
+    }
+    var main = (w.social || [])[0] || {};
+    return '<div class="wcard__media wcard__media--social"><span class="wcard__plat">' + (w.social || []).map(function (s) { return esc(s.p); }).join(' · ') + '</span>' +
+      '<span class="wcard__handle">' + esc(main.h || w.client) + '</span>' + (main.s ? '<span class="wcard__stat">' + esc(main.s) + '</span>' : '') + '</div>';
+  }
+  function workCard(w) {
+    var isDesign = w.types.indexOf('design') > -1;
+    var tags = w.types.map(function (t) { return singular[t]; }).join(' + ') + ' · ' + (IND[w.industry] || '');
+    var inner = workMedia(w) + '<div class="wcard__meta"><p class="wcard__tags">' + esc(tags) + '</p><h3>' + esc(w.client) + '</h3>' + (w.summary ? '<p>' + esc(w.summary) + '</p>' : '') + '</div>';
+    var open = isDesign ? '<button type="button" class="wcard__link" data-lightbox-open="' + w.slug + '" aria-label="View ' + esc(w.client) + ' larger">'
+                        : '<a class="wcard__link" href="/work/' + w.slug + '">';
+    return '<li class="wcard reveal" data-types="' + w.types.join(' ') + '" data-ind="' + w.industry + '">' + open + inner + (isDesign ? '</button>' : '</a>') + '</li>';
+  }
+
+  var featured = $('[data-work-featured]');
+  if (featured) { featured.innerHTML = WK.filter(function (w) { return w.featured; }).slice(0, 4).map(workCard).join(''); hideBroken(featured); }
+
+  var grid = $('[data-work-grid]');
+  if (grid) {
+    grid.innerHTML = WK.map(workCard).join('');
+    hideBroken(grid);
+    var counts = {}; WK.forEach(function (w) { w.types.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+    var clients = WK.filter(function (w) { return w.types.indexOf('design') < 0; }).length;
+    var cnt = $('[data-work-count]');
+    if (cnt) cnt.innerHTML = '<div><dt>Clients</dt><dd>' + clients + '</dd></div>' + TYPES.map(function (t) { return '<div><dt>' + esc(t.name) + '</dt><dd>' + (counts[t.id] || 0) + '</dd></div>'; }).join('');
+    var state = { type: 'all', industry: 'all' };
+    var params = new URLSearchParams(location.search);
+    if (typeName[params.get('type')]) state.type = params.get('type');
+    var tBox = $('[data-filter="type"]'), iBox = $('[data-filter="industry"]');
+    tBox.innerHTML = '<button type="button" role="tab" data-v="all">All work</button>' + TYPES.map(function (t) { return '<button type="button" role="tab" data-v="' + t.id + '">' + esc(t.name) + ' <span class="seg__n">' + (counts[t.id] || 0) + '</span></button>'; }).join('');
+    function industriesFor(type) {
+      var c = {}; WK.forEach(function (w) {
+        var isDesign = w.types.indexOf('design') > -1;
+        if (type === 'all' ? !isDesign : w.types.indexOf(type) > -1) c[w.industry] = (c[w.industry] || 0) + 1;
+      });
+      return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).map(function (k) { return [k, c[k]]; });
+    }
+    function drawIndustries() {
+      var list = industriesFor(state.type);
+      if (state.industry !== 'all' && !list.some(function (x) { return x[0] === state.industry; })) state.industry = 'all';
+      iBox.innerHTML = '<button type="button" role="tab" data-v="all">All industries</button>' + list.map(function (x) { return '<button type="button" role="tab" data-v="' + x[0] + '">' + esc(IND[x[0]] || x[0]) + ' <span class="seg__n">' + x[1] + '</span></button>'; }).join('');
+      $$('button', iBox).forEach(function (b) { b.addEventListener('click', function () { state.industry = b.getAttribute('data-v'); apply(); }); });
+    }
+    function apply(initial) {
+      $$('button', tBox).forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === state.type)); });
+      drawIndustries();
+      $$('button', iBox).forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === state.industry)); });
+      var shown = 0;
+      $$('.wcard', grid).forEach(function (li) {
+        var ok = (state.type === 'all' || (' ' + li.getAttribute('data-types') + ' ').indexOf(' ' + state.type + ' ') > -1) && (state.industry === 'all' || li.getAttribute('data-ind') === state.industry);
+        li.hidden = !ok; if (ok) { shown++; li.style.opacity = 1; li.style.transform = 'none'; }
+      });
+      var label = (state.type === 'all' ? 'All work' : typeName[state.type]) + (state.industry === 'all' ? '' : ' in ' + (IND[state.industry] || '').toLowerCase());
+      $('[data-work-shown]').textContent = shown + (shown === 1 ? ' project' : ' projects') + ': ' + label;
+      $('[data-work-empty]').hidden = shown > 0;
+      var q = state.type === 'all' ? location.pathname : location.pathname + '?type=' + state.type;
+      if (!initial) { history.replaceState(null, '', q); refresh(); }
+    }
+    $$('button', tBox).forEach(function (b) { b.addEventListener('click', function () { state.type = b.getAttribute('data-v'); apply(); }); });
+    apply(true);
+
+    /* lightbox for design concepts */
+    var lb = $('[data-lightbox]');
+    if (lb) {
+      var last = null;
+      var closeLb = function () { lb.hidden = true; document.body.classList.remove('is-locked'); if (lenis) lenis.start(); if (last) last.focus(); };
+      $$('[data-lightbox-open]', grid).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var w = WK.filter(function (x) { return x.slug === b.getAttribute('data-lightbox-open'); })[0]; if (!w) return;
+          last = b; $('[data-lightbox-img]', lb).src = w.img; $('[data-lightbox-img]', lb).alt = w.client + ' design';
+          $('[data-lightbox-cap]', lb).textContent = w.client + ' · Design concept by VDS';
+          lb.hidden = false; document.body.classList.add('is-locked'); if (lenis) lenis.stop(); $('[data-lightbox-close]', lb).focus();
+        });
+      });
+      $('[data-lightbox-close]', lb).addEventListener('click', closeLb);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+    }
+  }
+
+  /* case study page: /work/<slug> (or /case?p=<slug>) */
+  if (PAGE === 'case') {
+    var m = location.pathname.match(/\/work\/([a-z0-9-]+)/);
+    var slug = m ? m[1] : new URLSearchParams(location.search).get('p');
+    var cases = WK.filter(function (w) { return w.types.indexOf('design') < 0; });
+    var w = cases.filter(function (x) { return x.slug === slug; })[0];
+    if (!w) {
+      $('[data-case-title]').textContent = 'Project not found';
+      $('[data-case-summary]').innerHTML = 'This project is not on our list. <a href="/work">See all our work</a>.';
+    } else {
+      document.title = w.client + ' | Our work | Virtual Digital Solution';
+      $('[data-case-crumb]').textContent = w.client;
+      $('[data-case-title]').textContent = w.client;
+      $('[data-case-summary]').textContent = w.summary || '';
+      var facts = [['What we did', w.types.map(function (t) { return singular[t]; }).join(', ')], ['Industry', IND[w.industry] || '']];
+      if (w.platform) facts.push(['Built with', w.platform]);
+      $('[data-case-facts]').innerHTML = facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
+      var btns = '';
+      if (w.url) btns += '<a class="btn btn--red" href="' + esc(w.url) + '" target="_blank" rel="noopener">Visit ' + esc(host(w.url)) + '</a>';
+      (w.social || []).slice(0, w.url ? 1 : 2).forEach(function (s, i) { btns += '<a class="btn ' + (!w.url && i === 0 ? 'btn--red' : 'btn--line') + '" href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.p) + '</a>'; });
+      $('[data-case-btns]').innerHTML = btns;
+      var hero = $('[data-case-hero]');
+      if (w.url) {
+        hero.innerHTML = '<div class="browser" data-shot-wrap><span class="wcard__bar" aria-hidden="true"><i></i><i></i><i></i><em>' + esc(host(w.url)) + '</em></span><img src="' + shot(w.slug, 'desktop') + '" alt="' + esc(w.client) + ' website home page" data-shot><span class="wcard__noshot">' + esc(host(w.url)) + '</span></div>';
+      } else {
+        hero.innerHTML = '<div class="case__socialhero">' + (w.social || []).map(function (s) { return '<a href="' + esc(s.u) + '" target="_blank" rel="noopener"><span class="wcard__plat">' + esc(s.p) + '</span><span class="wcard__handle">' + esc(s.h) + '</span>' + (s.s ? '<span class="wcard__stat">' + esc(s.s) + '</span>' : '') + '</a>'; }).join('') + '</div>';
+      }
+      $('[data-case-did]').innerHTML = (w.did || []).map(function (d, i) { return '<li>' + esc(d) + '<span>' + pad(i + 1) + '</span></li>'; }).join('');
+      var side = '';
+      if (w.stats && w.stats.length) side += '<div class="case__stats">' + w.stats.map(function (s) { return '<div><b>' + esc(s.v) + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>';
+      if (w.social && w.social.length) side += '<div class="case__links"><h3>Social media</h3><ul>' + w.social.map(function (s) { return '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener"><span>' + esc(s.p) + '</span><b>' + esc(s.h) + '</b>' + (s.s ? '<em>' + esc(s.s) + '</em>' : '') + '</a></li>'; }).join('') + '</ul>' + (w.social.some(function (s) { return s.s; }) ? '<p class="case__note">Figures from the public pages, December 2026.</p>' : '') + '</div>';
+      $('[data-case-side]').innerHTML = side;
+      if (w.url) {
+        $('[data-case-gallery]').innerHTML =
+          '<figure class="case__long" data-shot-wrap><div class="browser browser--scroll"><span class="wcard__bar" aria-hidden="true"><i></i><i></i><i></i><em>' + esc(host(w.url)) + '</em></span><div class="browser__view" data-lenis-prevent><img src="' + shot(w.slug, 'long') + '" alt="' + esc(w.client) + ' website, full page" loading="lazy" data-shot></div></div><figcaption>Desktop. Hover or scroll inside to see the full page.</figcaption></figure>' +
+          '<figure class="case__phone" data-shot-wrap><div class="phone"><img src="' + shot(w.slug, 'mobile') + '" alt="' + esc(w.client) + ' website on a phone" loading="lazy" data-shot></div><figcaption>Mobile</figcaption></figure>';
+      }
+      hideBroken($('[data-case]'));
+      var idx = cases.indexOf(w), prev = cases[(idx - 1 + cases.length) % cases.length], next = cases[(idx + 1) % cases.length];
+      $('[data-case-next]').innerHTML = '<a href="/work/' + prev.slug + '"><span>Previous project</span><b>' + esc(prev.client) + '</b></a><a href="/work/' + next.slug + '"><span>Next project</span><b>' + esc(next.client) + '</b></a>';
+    }
   }
 
   /* statement word split */

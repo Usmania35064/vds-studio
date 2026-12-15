@@ -91,12 +91,13 @@ var LOOK = {
   ai:     { card:"ai-headset", inset:"robot", hero:"ai-headset", gallery:["robot","code","laptops"], make:["Voice agents","Chatbots","WhatsApp","Bookings","CRM"] }
 };
 
-/* Team. photo: a name in /img (".jpg" added) or a full file name. Hashir's photo is a placeholder graphic until a real one arrives. */
+/* Team. photo: a name in /img (".jpg" added) or a path with an extension. Team photos stay in original colour (client's wish).
+   Hashir's photo is a placeholder graphic until a real one arrives. */
 var TEAM = [
-  { name:"Arsal Hussain", role:"Founder & CEO", photo:"arsal-hussain", note:"Digital marketing expert" },
-  { name:"Ayesha Irfan", role:"Senior Manager", photo:"ayesha", note:"Google Ads and SEO expert" },
-  { name:"Usman Ashiq", role:"Senior Website Developer", photo:"usman-ashiq", note:"" },
-  { name:"Anas", role:"Senior Website Developer", photo:"anas", note:"" },
+  { name:"Arsal Hussain", role:"Founder & CEO", photo:"team/arsal-hussain.jpg", note:"Digital marketing expert" },
+  { name:"Ayesha Irfan", role:"Senior Manager", photo:"team/ayesha-irfan.jpg", note:"Google Ads and SEO expert" },
+  { name:"Usman Ashiq", role:"Senior Website Developer", photo:"team/usman-ashiq.jpg", note:"" },
+  { name:"Anas", role:"Senior Website Developer", photo:"team/anas.jpg", note:"" },
   { name:"Hashir", role:"Expert Video Editor", photo:"hashir.svg", note:"", placeholder:true }
 ];
 
@@ -120,6 +121,113 @@ var FAQ = [
   ["Are website prices monthly?","No. Website prices are one-time development charges. Where a package includes a domain and hosting, renewal charges apply after the first year."],
   ["Do you shoot the videos?","Our video packages are editing only. You send the raw footage and we handle the cut, colour, sound and captions."],
   ["What do you need from me?","Your business details, your logo if you have one, and any photos or videos you already have. We confirm exactly what is needed when we agree the scope."]
+];
+
+/* ===== Portfolio (/work and /work/<slug>) =====
+   Sent by Arsal in the VDS development group on 15 Dec 2026. Descriptions come from each client's own website or public page.
+   type: website | store | social | design. Screenshots for websites live in /img/work/sites/<slug>-desktop|long|mobile.jpg.
+   stats: leave empty until the team shares real numbers (Ayesha is collecting client stats). Never add numbers that were not shared. */
+var WORK_TYPES = [
+  { id:"website", name:"Websites" },
+  { id:"store",   name:"Online stores" },
+  { id:"social",  name:"Social media" },
+  { id:"design",  name:"Design concepts" }
+];
+var INDUSTRIES = {
+  tourism:"Tourism and safari", realestate:"Real estate", home:"Home services and smart home",
+  retail:"Retail and fashion", business:"Business and finance", fitness:"Fitness", auto:"Automotive",
+  education:"Education", tech:"Technology", gaming:"Gaming", insurance:"Insurance", travel:"Travel"
+};
+var WORK = [
+  { slug:"arabian-safari", client:"Arabian Safari Dubai", types:["website","social"], industry:"tourism", platform:"WordPress", url:"https://www.arabian-safari.com/",
+    summary:"Evening and private desert safaris in Dubai from AED 490, with hotel pickups and instant online booking.",
+    did:["Website design and build on WordPress","Safari packages with prices and booking","Pickup and transfer options","Social media on Instagram, Facebook and TikTok"],
+    social:[{p:"Instagram",h:"@arabian_safari_and_tours",u:"https://www.instagram.com/arabian_safari_and_tours",s:"747 followers"},{p:"Facebook",h:"Arabian Safari and Tours",u:"https://www.facebook.com/share/1VhjLMVWpf/"},{p:"TikTok",h:"@desertsafaridubai",u:"https://www.tiktok.com/@desertsafaridubai"}], featured:true },
+  { slug:"atlas-adventures", client:"Atlas Adventures", types:["website"], industry:"tourism", url:"https://atlasdesertsafari.com/",
+    summary:"Desert safari bookings in Dubai from AED 99: dune bashing, camel rides, BBQ dinner, live shows, quad bikes and dune buggies.",
+    did:["Website design and build","Safari packages with prices from AED 99","Online booking"],
+    social:[{p:"Instagram",h:"@atlasarabianadventures",u:"https://www.instagram.com/atlasarabianadventures"}] },
+  { slug:"blackstone-tourism", client:"Black Stone Tourism", types:["website"], industry:"tourism", platform:"WordPress", url:"https://blackstonetourism.com/",
+    summary:"Website for a Dubai tour company, linked to its Instagram, Facebook and TikTok pages.",
+    did:["Website design and build on WordPress","Links to Instagram, Facebook and TikTok"],
+    social:[{p:"Instagram",h:"@blackstone_tourism_llc",u:"https://www.instagram.com/blackstone_tourism_llc"},{p:"Facebook",h:"Black Stone Tourism",u:"https://www.facebook.com/share/1FU3EamReT/"},{p:"TikTok",h:"@blackstonetoursllc",u:"https://www.tiktok.com/@blackstonetoursllc"}] },
+  { slug:"travel-tour-dubai", client:"Travel Tour Dubai", types:["social"], industry:"tourism",
+    summary:"Desert safari and tour pages for a Dubai tour operator in Al Raffa.",
+    did:["Social media management","Facebook, Instagram and TikTok pages"],
+    social:[{p:"Facebook",h:"Travel Tour Dubai",u:"https://www.facebook.com/share/1CsfL6McUn/",s:"12,633 likes"},{p:"Instagram",h:"@desert_safari_dubai9",u:"https://www.instagram.com/desert_safari_dubai9"},{p:"TikTok",h:"@traveltourdubai0",u:"https://www.tiktok.com/@traveltourdubai0"}] },
+  { slug:"ni-tours", client:"NI-tours", types:["social"], industry:"tourism",
+    summary:"Facebook and Instagram pages for a Dubai tour company.",
+    did:["Social media management","Facebook and Instagram pages"],
+    social:[{p:"Facebook",h:"NI-tours",u:"https://www.facebook.com/share/1U9Aq2iqhM/",s:"8,104 likes"},{p:"Instagram",h:"@ni_tours",u:"https://www.instagram.com/ni_tours"}] },
+  { slug:"azan-tourism", client:"Azan Tourism", types:["social"], industry:"tourism",
+    summary:"Instagram, Facebook and TikTok for a Dubai tourism company.",
+    did:["Social media management","Instagram, Facebook and TikTok pages"],
+    social:[{p:"Instagram",h:"@azan.tourism",u:"https://www.instagram.com/azan.tourism",s:"6,170 followers, 296 posts"},{p:"Facebook",h:"Azan Tourism",u:"https://www.facebook.com/share/1GEPsaap9s/"},{p:"TikTok",h:"@azan.tourism",u:"https://www.tiktok.com/@azan.tourism"}] },
+  { slug:"dream-desert-safari", client:"Dream Desert Safari", types:["social"], industry:"tourism",
+    summary:"Dune bashing, camel rides and sandboarding in Dubai, promoted on Facebook, Instagram and TikTok.",
+    did:["Social media management","Facebook, Instagram and TikTok pages"],
+    social:[{p:"Facebook",h:"Dream Desert Safari",u:"https://www.facebook.com/share/16RCRJ7MQZ/",s:"2,134 likes"},{p:"Instagram",h:"@dreamdessertsafari",u:"https://www.instagram.com/dreamdessertsafari"},{p:"TikTok",h:"@dreamdesert",u:"https://www.tiktok.com/@dreamdesert6099751108498"}] },
+
+  { slug:"guru-daas-realty", client:"Guru Daas Realty", types:["website","social"], industry:"realestate", platform:"WordPress", url:"https://www.gurudaasrealty.com/",
+    summary:"Dubai real estate agency helping clients buy, sell and invest in off-plan projects.",
+    did:["Website design and build on WordPress","Off-plan project pages","Instagram management"],
+    social:[{p:"Instagram",h:"@gurudaasrealty",u:"https://www.instagram.com/gurudaasrealty"}], featured:true },
+  { slug:"ezzi-real-estate", client:"Ezzi Real Estate", types:["website","social"], industry:"realestate", platform:"WordPress", url:"https://ezzirealestate.com/",
+    summary:"Website and Instagram for a Dubai real estate company.",
+    did:["Website design and build on WordPress","Instagram management"],
+    social:[{p:"Instagram",h:"@ezzi_realestate",u:"https://www.instagram.com/ezzi_realestate"}] },
+  { slug:"creative-lines", client:"Creative Line Real Estate", types:["website"], industry:"realestate", platform:"WordPress", url:"https://creativelines.ae/",
+    summary:"Company website for a UAE real estate firm.",
+    did:["Website design and build on WordPress"] },
+
+  { slug:"bravotech", client:"BravoTech", types:["website"], industry:"home", url:"https://www.bravotech.ae/",
+    summary:"Smart home automation, AC and HVAC service, AMC contracts and structured cabling for Dubai villas and apartments.",
+    did:["Website design and build","A page for every service","Quote requests"], featured:true },
+  { slug:"prime-home-technicians", client:"Prime Home Technicians", types:["website"], industry:"home", platform:"WordPress", url:"https://primehometechnicians.com/",
+    summary:"Home maintenance and repair in Dubai: plumbing, electrical repairs and HVAC maintenance.",
+    did:["Website design and build on WordPress","Service pages"] },
+  { slug:"fast-track-movers", client:"Fast Track Movers", types:["website"], industry:"home", platform:"WordPress", url:"https://fasttracki.com/",
+    summary:"Home, office, villa and furniture moving and packing in Dubai, with free quotes.",
+    did:["Website design and build on WordPress","Moving services with free quote requests"] },
+  { slug:"zehras-nest", client:"Zehra's Nest", types:["store"], industry:"home", url:"https://www.zehra.ae/",
+    summary:"Online store for genuine Google Nest and Ecobee thermostats, doorbells, cameras and smart locks, with installation in Dubai, Sharjah and Abu Dhabi.",
+    did:["Online store design and build","Product catalogue for smart home devices","Installation booking"] },
+
+  { slug:"sabi-unique-collection", client:"Sabi Unique Collection", types:["store"], industry:"retail", platform:"Next.js", url:"https://sabiuniquecollection.com/",
+    summary:"Pakistani dresses in the UAE: ready to wear, lawn, stitched and winter suits from AED 70, with free delivery in Dubai, Sharjah and Abu Dhabi.",
+    did:["Custom online store built with Next.js","Product catalogue with categories","Admin panel for orders and products"], featured:true },
+  { slug:"ries-by-marie", client:"Rie's By Marie", types:["store"], industry:"retail", platform:"Shopify", url:"https://riesbymarie.com/",
+    summary:"Fashion boutique online store: the art of dressing well.",
+    did:["Shopify store design and setup","Product collections"] },
+  { slug:"ezzi-tech", client:"Ezzi Tech", types:["store","social"], industry:"retail", platform:"Shopify", url:"https://ezzitech.com/",
+    summary:"Premium Apple accessories: 6-in-1 chargers, fast charging cables, clear iPhone cases and glass protectors.",
+    did:["Shopify store design and setup","Product catalogue","Instagram management"],
+    social:[{p:"Instagram",h:"@ezzitechofficial",u:"https://www.instagram.com/ezzitechofficial"}] },
+  { slug:"premium-shieldz", client:"Premium Shieldz", types:["store"], industry:"retail", platform:"WordPress", url:"https://premiumshieldz.com/",
+    summary:"Screen and device protection with a lifetime warranty if it ever gets scratched or damaged.",
+    did:["Online store design and build on WordPress","Product catalogue"] },
+  { slug:"prime-guardz", client:"Prime Guardz", types:["store"], industry:"retail", platform:"WordPress", url:"https://primeguardz.com/",
+    summary:"Device protection store where customers shop by their device.",
+    did:["Online store design and build on WordPress","Shop by device"] },
+
+  { slug:"zulfa-marketing", client:"Zulfa Marketing", types:["website"], industry:"business", platform:"WordPress", url:"https://zulfamarketing.com/",
+    summary:"Dubai digital marketing agency offering SEO, Google Ads, Meta Ads, web development and branding.",
+    did:["Website design and build on WordPress","Service pages"] },
+  { slug:"sazu-fx", client:"Sazu FX", types:["website"], industry:"business", platform:"WordPress", url:"https://sazufx.com/",
+    summary:"Forex trading service with AI real-time insights.",
+    did:["Website design and build on WordPress"] },
+
+  /* Design concepts: shared as mockups, no client name */
+  { slug:"concept-gaming", client:"Gaming website", types:["design"], industry:"gaming", img:"/img/work/gaming-site.jpg" },
+  { slug:"concept-gym", client:"Gym website", types:["design"], industry:"fitness", img:"/img/work/gym-site.jpg" },
+  { slug:"concept-patriot-gym", client:"Patriot Gym website", types:["design"], industry:"fitness", img:"/img/work/patriot-gym.jpg" },
+  { slug:"concept-insurance", client:"Insurance website", types:["design"], industry:"insurance", img:"/img/work/insurance-site.jpg" },
+  { slug:"concept-learning", client:"Kids learning website", types:["design"], industry:"education", img:"/img/work/kids-learning.jpg" },
+  { slug:"concept-tours", client:"Private tours website", types:["design"], industry:"travel", img:"/img/work/private-tours.jpg" },
+  { slug:"concept-sports-car", client:"Sports car website", types:["design"], industry:"auto", img:"/img/work/sports-car-site.jpg" },
+  { slug:"concept-sneakers", client:"Sneaker store", types:["design"], industry:"retail", img:"/img/work/sneaker-store.jpg" },
+  { slug:"concept-hosting", client:"Web hosting website", types:["design"], industry:"tech", img:"/img/work/hosting-site.jpg" },
+  { slug:"concept-car-service", client:"Car service social post", types:["design"], industry:"auto", img:"/img/work/car-service-post.jpg", square:true }
 ];
 
 var BUDGETS = ["Under AED 1,000","AED 1,000 to 2,500","AED 2,500 to 5,000","AED 5,000 to 10,000","Over AED 10,000"];
