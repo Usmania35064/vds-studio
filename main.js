@@ -34,7 +34,7 @@
   function navName(s) { return s.id === 'video' ? 'Video Editing' : s.nav; }
 
   /* ---------- header: mark current page ---------- */
-  var navKey = PAGE === 'service' ? 'services' : PAGE === 'case' ? 'work' : PAGE;
+  var navKey = PAGE === 'service' || PAGE === 'detail' ? 'services' : PAGE === 'case' ? 'work' : PAGE;
   $$('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === navKey) a.classList.add('is-here'); });
 
   /* ---------- footer reveal sizing ---------- */
@@ -224,9 +224,10 @@
 
   /* faq */
   $$('[data-faq]').forEach(function (host) {
-    host.innerHTML = (window.FAQ || []).map(function (f) {
+    /* shared questions first; page-specific ones are already in the HTML */
+    host.insertAdjacentHTML('afterbegin', (window.FAQ || []).map(function (f) {
       return '<details class="reveal"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>';
-    }).join('');
+    }).join(''));
   });
 
   /* service page */
@@ -258,17 +259,26 @@
   }
 
   /* services list page */
-  var svcList = $('[data-svclist]');
-  if (svcList) {
-    svcList.innerHTML = SVC.map(function (s, i) {
+  var svcNo = 0;
+  $$('[data-svclist]').forEach(function (svcList) {
+    svcList.innerHTML = svcList.getAttribute('data-svclist').split(',').map(function (id) {
+      var s = byId[id], i = svcNo++;
       var L = LK[s.id] || {};
       return '<li class="srow"><a class="srow__media" href="/' + s.id + '" aria-label="' + esc(s.name) + '"><img src="' + img(L.hero || L.card) + '" alt="" loading="lazy" data-parallax="0.08">' +
         '<span class="srow__inset"><img src="' + img(L.inset) + '" alt="" loading="lazy"></span></a>' +
-        '<div class="srow__copy"><p class="srow__no">' + pad(i + 1) + '</p><h2>' + esc(s.name) + '</h2><p>' + esc(s.lead) + '</p>' +
+        '<div class="srow__copy"><p class="srow__no">' + pad(i + 1) + '</p><h3>' + esc(s.name) + '</h3><p>' + esc(s.lead) + '</p>' +
         '<ul class="tags">' + s.chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
         '<div class="srow__foot"><a class="btn btn--dark" href="/' + s.id + '">See packages</a><span class="srow__from">From <b>AED ' + fmt(minPrice(s)) + '</b> ' + esc(perLabel(s)) + '</span></div></div></li>';
     }).join('');
-  }
+  });
+
+  /* one package group on a detail page, e.g. web:wordpress */
+  $$('[data-plans-group]').forEach(function (h) {
+    var ref = h.getAttribute('data-plans-group').split(':'), s = byId[ref[0]];
+    var g = s.groups.filter(function (x) { return x.id === ref[1]; })[0];
+    mountPlans(h, { id: s.id, name: s.name, unit: s.unit, per: s.per, groups: [g] });
+    $('[data-group-notes]').innerHTML = g.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+  });
 
   /* pricing page */
   var pTabs = $('[data-price-tabs]'), pBody = $('[data-price-body]');
@@ -458,6 +468,10 @@
     var slug = m ? m[1] : new URLSearchParams(location.search).get('p');
     var cases = WK.filter(function (w) { return w.types.indexOf('design') < 0; });
     var w = cases.filter(function (x) { return x.slug === slug; })[0];
+    var tag = document.createElement(w ? 'link' : 'meta');
+    if (w) { tag.rel = 'canonical'; tag.href = 'https://virtualdigitalslution.digital/work/' + w.slug; }
+    else { tag.name = 'robots'; tag.content = 'noindex'; }
+    document.head.appendChild(tag);
     if (!w) {
       $('[data-case-title]').textContent = 'Project not found';
       $('[data-case-summary]').innerHTML = 'This project is not on our list. <a href="/work">See all our work</a>.';
